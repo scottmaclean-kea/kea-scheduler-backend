@@ -206,8 +206,14 @@ async def generate(
         except Exception as e:
             errors.append({"file": os.path.basename(p), "error": str(e)})
 
-    schedule, qa, coverage = build_schedule(template_def, physicians, month_days=inferred["month_days"], low_avail_threshold=threshold)
-
+    schedule, qa, coverage = build_schedule(
+    template_def,
+    physicians,
+    month_days=inferred["month_days"],
+    low_avail_threshold=threshold,
+    month=inferred.get("month"),
+    year=inferred.get("year"),
+)
     manual_diff = None
     if manual_path:
         try:
